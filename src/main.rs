@@ -28,7 +28,7 @@ impl fmt::Display for OutputFormat {
 #[clap(name = "blog")]
 struct Args {
     /// Input file, use '-' for stdin
-    #[clap(value_parser, default_value = "-")]
+    #[clap(value_parser)]
     input: Input,
 
     /// Output format
