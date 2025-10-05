@@ -1,11 +1,11 @@
+mod html;
+mod nostr;
+
 use clap::{Parser, ValueEnum};
 use clio::Input;
+use html::generate_html;
+use nostr::generate_nostr;
 use std::fmt;
-
-fn generate_html(markdown_src: &String) -> Result<String, markdown::message::Message> {
-    let html = markdown::to_html_with_options(markdown_src, &markdown::Options::gfm())?;
-    Ok(html)
-}
 
 #[derive(Clone, Debug, ValueEnum)]
 enum OutputFormat {
@@ -36,16 +36,14 @@ struct Args {
     format: OutputFormat,
 }
 
-fn main() -> clio::Result<()> {
+fn main() {
     let mut args = Args::parse();
 
-    let src = std::io::read_to_string(&mut args.input)?;
+    let input = std::io::read_to_string(&mut args.input).expect("Failed to read input file");
+    let output = match args.format {
+        OutputFormat::Html => generate_html(&input).expect("Error generating HTML"),
+        OutputFormat::Nostr => generate_nostr(&input).expect("Error generating Nostr event"),
+    };
 
-    std::io::copy(&mut args.input, &mut std::io::stdout())?;
-
-    let html = generate_html(&src);
-
-    println!("{}", &html.expect("oops"));
-
-    Ok(())
+    println!("{}", &output);
 }
