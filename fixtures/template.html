@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>ARTICLE_NAME - Paulo Cunha</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="How we tend to try to maximize our productivity all the time, but need periods of boredom in order to have creative thoughts." />
+    <link rel="stylesheet" href="/tw-reset.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/main.js"></script>
+</head>
+
+<body>
+    <div class="page-background"></div>
+
+    <header class="header header-simple">
+        <div class="header-left">
+            <div class="avatar-simple">
+                <a href="/" aria-label="Home" class="avatar-link-simple">
+                    <img src="/images/me_climbing.jpg" alt="Paulo Cunha" class="avatar-image-simple" width="40"
+                        height="40" />
+                </a>
+            </div>
+        </div>
+
+        <nav class="header-nav">
+            <ul class="navbar">
+                <li><a href="/about">About</a></li>
+                <li><a href="/articles/" class="navbar-link-active">Writing</a></li>
+                <li><a href="/bookshelf/ongoing">Reading</a></li>
+                <li><a href="/now">Now</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <button type="button" aria-label="Toggle dark mode" class="dark-mode-toggle" onclick="toggleDarkMode()">
+                <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true" class="sun-icon">
+                    <path
+                        d="M8 12.25A4.25 4.25 0 0 1 12.25 8v0a4.25 4.25 0 0 1 4.25 4.25v0a4.25 4.25 0 0 1-4.25 4.25v0A4.25 4.25 0 0 1 8 12.25v0Z">
+                    </path>
+                    <path
+                        d="M12.25 3v1.5M21.5 12.25H20M18.791 18.791l-1.06-1.06M18.791 5.709l-1.06 1.06M12.25 20v1.5M4.5 12.25H3M6.77 6.77 5.709 5.709M6.77 17.73l-1.061 1.061"
+                        fill="none"></path>
+                </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="moon-icon">
+                    <path
+                        d="M17.25 16.22a6.937 6.937 0 0 1-9.47-9.47 7.451 7.451 0 1 0 9.47 9.47ZM12.75 7C17 7 17 2.75 17 2.75S17 7 21.25 7C17 7 17 11.25 17 11.25S17 7 12.75 7Z"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="article-page">
+                <div class="article-container">
+                    <article>
+                        <slot name="article" />
+                        <!--         <header class="article-header"> -->
+                        <!--             <h1 class="article-title">Can't go full throttle</h1> -->
+                        <!--             <time datetime="2019-03-09" class="article-date"> -->
+                        <!--                 <span>March 9, 2019</span> -->
+                        <!--             </time> -->
+                        <!--         </header> -->
+                        <!--         <div class="article-content prose"> -->
+                        <!--             <p>Everyday I come across articles and videos of people trying to maximize their -->
+                        <!--                 productivity. How to -->
+                        <!--                 create habits, how to become a morning person, and so on. I too have, for years, tried -->
+                        <!--                 to become as -->
+                        <!--                 productive as possible.</p> -->
+                        <!--             <p>My most recent technique was to cut out on a lot of the other techniques - instead of -->
+                        <!--                 planning ahead to -->
+                        <!--                 the finest detail, I write down the day before what I want to do the next day. I also -->
+                        <!--                 have a vague plan -->
+                        <!--                 for the month and the quarter. This has actually been working pretty well - I do the -->
+                        <!--                 stuff that I plan -->
+                        <!--                 to do.</p> -->
+                        <!--             <p>The problem is, I feel exhausted. I don’t look forward to the next task, and I don’t feel -->
+                        <!--                 particularly -->
+                        <!--                 creative. I just want to scratch the items off the list. It only takes so long until -->
+                        <!--                 that leads to burn -->
+                        <!--                 out.</p> -->
+                        <!--             <p>I am now trying to regularly take a day or two to do absolutely nothing and am realizing -->
+                        <!--                 how important -->
+                        <!--                 it is. The creative mind goes to work as soon as boredom rings at the door.</p> -->
+                        <!--             <p>For years now, we’ve been trying to never be bored. That’s counter productive. Let -->
+                        <!--                 yourself be bored. -->
+                        <!--                 You will see that great ideas will come to your mind, and that you’ll get back to work -->
+                        <!--                 with more energy. -->
+                        <!--                 Because if you keep your mind busy all the time, there’s no space for new ideas to come -->
+                        <!--                 in.</p> -->
+                        <!--         </div> -->
+                        <!-- </div> -->
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <nav class="footer-nav">
+                    <a href="/about" class="footer-link">About</a>
+                    <a href="/articles/" class="footer-link">Writing</a>
+                    <a href="/bookshelf/ongoing" class="footer-link">Reading</a>
+                    <a href="/now" class="footer-link">Now</a>
+                </nav>
+                <p class="footer-copyright">
+                    © 2025 Paulo Cunha. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
