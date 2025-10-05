@@ -20,5 +20,6 @@
 
 ## Architecture
 - Entry point: main.rs with CLI argument parsing
-- Modular design: separate modules for html and nostr generation
+- Modular design: separate modules for html and nostr generation in src/html/ and src/nostr/
+- Module-specific documentation in respective AGENTS.md files
 - Simple error propagation with expect() for unrecoverable errors
