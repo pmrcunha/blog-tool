@@ -1,6 +1,7 @@
 use markdown::{Constructs, Options, ParseOptions, to_html_with_options};
+use std::fs;
 
-pub fn generate_html(markdown_src: &String) -> Result<String, &str> {
+pub fn generate_html(markdown_src: &str, template_path: Option<&str>) -> Result<String, String> {
     let html = to_html_with_options(
         markdown_src,
         &Options {
@@ -15,5 +16,13 @@ pub fn generate_html(markdown_src: &String) -> Result<String, &str> {
         },
     )
     .expect("Markdown parsing error");
-    Ok(html)
+
+    match template_path {
+        Some(path) => {
+            let template =
+                fs::read_to_string(path).map_err(|_| "Failed to read template file".to_string())?;
+            Ok(template.replace(r#"<slot name="article" />"#, &html))
+        }
+        None => Ok(html),
+    }
 }

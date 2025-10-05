@@ -34,6 +34,10 @@ struct Args {
     /// Output format
     #[arg(short, long, default_value_t = OutputFormat::Html)]
     format: OutputFormat,
+
+    /// HTML template file with article slot
+    #[arg(short, long)]
+    template: Option<String>,
 }
 
 fn main() {
@@ -41,7 +45,8 @@ fn main() {
 
     let input = std::io::read_to_string(&mut args.input).expect("Failed to read input file");
     let output = match args.format {
-        OutputFormat::Html => generate_html(&input).expect("Error generating HTML"),
+        OutputFormat::Html => generate_html(&input, args.template.as_deref())
+            .unwrap_or_else(|e| panic!("Error generating HTML: {}", e)),
         OutputFormat::Nostr => generate_nostr(&input).expect("Error generating Nostr event"),
     };
 
