@@ -53,7 +53,7 @@ fn main() {
             .unwrap_or_else(|e| panic!("Error generating HTML: {}", e)),
         OutputFormat::Nostr => {
             let npub = args.npub.as_deref().unwrap_or("");
-            generate_nostr(&input, &npub.to_string())
+            generate_nostr(&input, npub)
                 .unwrap_or_else(|e| panic!("Error generating Nostr event: {}", e))
         }
     };
