@@ -38,6 +38,10 @@ struct Args {
     /// HTML template file with article slot
     #[arg(short, long)]
     template: Option<String>,
+
+    /// Nostr public key (npub) for event generation
+    #[arg(short, long)]
+    npub: Option<String>,
 }
 
 fn main() {
@@ -47,7 +51,11 @@ fn main() {
     let output = match args.format {
         OutputFormat::Html => generate_html(&input, args.template.as_deref())
             .unwrap_or_else(|e| panic!("Error generating HTML: {}", e)),
-        OutputFormat::Nostr => generate_nostr(&input).expect("Error generating Nostr event"),
+        OutputFormat::Nostr => {
+            let npub = args.npub.as_deref().unwrap_or("");
+            generate_nostr(&input, &npub.to_string())
+                .unwrap_or_else(|e| panic!("Error generating Nostr event: {}", e))
+        }
     };
 
     println!("{}", &output);
