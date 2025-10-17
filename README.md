@@ -1,6 +1,6 @@
 # Blog Tool
 
-![Weekend Project](https://img.shields.io/badge/kind-weekend_project-blue)
+![Weekend Project](https://img.shields.io/badge/kind-weekend_project-blue) ![WIP](https://img.shields.io/badge/status-in_progress-yellow)
 
 ## Features
 
