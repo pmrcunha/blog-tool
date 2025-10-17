@@ -1,5 +1,7 @@
 # Blog Tool
 
+![Weekend Project](https://img.shields.io/badge/kind-weekend_project-blue)
+
 ## Features
 
 - Convert a markdown file into an HTML page for a blog post or a nostr long form article event
